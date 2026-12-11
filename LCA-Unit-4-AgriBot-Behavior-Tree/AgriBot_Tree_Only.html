@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgriBot Behavior Tree</title>
+<style>
+  body { margin: 16px; background: #ffffff; font-family: "Segoe UI", Arial, sans-serif; }
+  h2 { text-align: center; color: #14532d; margin: 0 0 10px 0; font-size: 18px; }
+</style>
+</head>
+<body>
+  <h2>AgriBot Behavior Tree – 24215227 Vaibhav (Agriculture Scenario)</h2>
+  <svg viewBox="0 0 1260 440" width="1240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <g stroke="#475569" stroke-width="1.6" fill="none">
+      <path d="M550,55 L550,78 L150,78 L150,100" />
+      <path d="M550,78 L410,78 L410,100" />
+      <path d="M550,78 L830,78 L830,100" />
+      <path d="M150,146 L150,168 L62,168 L62,188" />
+      <path d="M150,168 L175,168 L175,190" />
+      <path d="M150,168 L268,168 L268,190" />
+      <path d="M410,146 L410,168 L368,168 L368,188" />
+      <path d="M410,168 L482,168 L482,190" />
+      <path d="M830,146 L830,168 L608,168 L608,188" />
+      <path d="M830,168 L720,168 L720,190" />
+      <path d="M830,168 L830,190" />
+      <path d="M830,168 L975,168 L975,188" />
+      <path d="M975,236 L975,258 L715,258 L715,278" />
+      <path d="M975,258 L1045,258 L1045,278" />
+      <path d="M715,324 L715,346 L595,346 L595,368" />
+      <path d="M715,346 L715,366" />
+      <path d="M715,346 L830,346 L830,368" />
+      <path d="M1045,324 L1045,346 L942,346 L942,368" />
+      <path d="M1045,346 L1068,346 L1068,365" />
+      <path d="M1045,346 L1195,346 L1195,368" />
+    </g>
+    <rect x="440" y="10" width="220" height="45" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8"/>
+    <text x="550" y="29" text-anchor="middle" font-size="12" font-weight="bold">? Selector</text>
+    <text x="550" y="45" text-anchor="middle" font-size="10.5">(Safety First, Else Farm Care)</text>
+    <rect x="75" y="100" width="150" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="150" y="119" text-anchor="middle" font-size="11.5" font-weight="bold">&rarr; Sequence</text>
+    <text x="150" y="135" text-anchor="middle" font-size="10">(Low Battery Return)</text>
+    <ellipse cx="62" cy="215" rx="56" ry="27" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+    <text x="62" y="211" text-anchor="middle" font-size="10" font-weight="bold">Battery &le; 20%?</text>
+    <text x="62" y="225" text-anchor="middle" font-size="8.8" fill="#7f1d1d">[CBF: h=bat-20&lt;0]</text>
+    <rect x="130" y="190" width="90" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="175" y="210" text-anchor="middle" font-size="10">Go to solar</text>
+    <text x="175" y="224" text-anchor="middle" font-size="10">charging dock</text>
+    <rect x="228" y="190" width="80" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="268" y="210" text-anchor="middle" font-size="10">Charge</text>
+    <text x="268" y="224" text-anchor="middle" font-size="10">battery</text>
+    <rect x="335" y="100" width="150" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="410" y="119" text-anchor="middle" font-size="11.5" font-weight="bold">&rarr; Sequence</text>
+    <text x="410" y="135" text-anchor="middle" font-size="10">(Path Safety)</text>
+    <ellipse cx="368" cy="215" rx="54" ry="26" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="368" y="211" text-anchor="middle" font-size="10">Obstacle/worker</text>
+    <text x="368" y="224" text-anchor="middle" font-size="10">in path?</text>
+    <rect x="432" y="190" width="100" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="482" y="210" text-anchor="middle" font-size="10">Stop motors &amp;</text>
+    <text x="482" y="224" text-anchor="middle" font-size="10">alert farmer</text>
+    <rect x="740" y="100" width="180" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="830" y="119" text-anchor="middle" font-size="11.5" font-weight="bold">&rarr; Sequence</text>
+    <text x="830" y="135" text-anchor="middle" font-size="10">(Main Crop-Care Mission)</text>
+    <ellipse cx="608" cy="213" rx="54" ry="24" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="608" y="217" text-anchor="middle" font-size="10">Tank &gt; 15%?</text>
+    <rect x="674" y="190" width="92" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="720" y="210" text-anchor="middle" font-size="10">Navigate to</text>
+    <text x="720" y="224" text-anchor="middle" font-size="10">crop row</text>
+    <rect x="784" y="190" width="92" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="830" y="210" text-anchor="middle" font-size="10">Scan soil &amp;</text>
+    <text x="830" y="224" text-anchor="middle" font-size="10">crop leaves</text>
+    <rect x="898" y="188" width="154" height="48" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+    <text x="975" y="208" text-anchor="middle" font-size="11" font-weight="bold">? Selector</text>
+    <text x="975" y="224" text-anchor="middle" font-size="10">(Choose Care Action)</text>
+    <rect x="645" y="278" width="140" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="715" y="297" text-anchor="middle" font-size="11" font-weight="bold">&rarr; Sequence</text>
+    <text x="715" y="313" text-anchor="middle" font-size="10">(Irrigate Crop)</text>
+    <ellipse cx="595" cy="394" rx="50" ry="25" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="595" y="391" text-anchor="middle" font-size="10">Soil dry</text>
+    <text x="595" y="404" text-anchor="middle" font-size="10">(&lt; 40%)?</text>
+    <ellipse cx="715" cy="394" rx="58" ry="27" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+    <text x="715" y="390" text-anchor="middle" font-size="10" font-weight="bold">Not raining?</text>
+    <text x="715" y="404" text-anchor="middle" font-size="8.8" fill="#7f1d1d">[GUARDRAIL 2]</text>
+    <rect x="784" y="370" width="92" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="830" y="390" text-anchor="middle" font-size="10">Water</text>
+    <text x="830" y="404" text-anchor="middle" font-size="10">crop row</text>
+    <rect x="965" y="278" width="160" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="1045" y="297" text-anchor="middle" font-size="11" font-weight="bold">&rarr; Sequence</text>
+    <text x="1045" y="313" text-anchor="middle" font-size="10">(Pest Control - Risky)</text>
+    <ellipse cx="942" cy="394" rx="50" ry="24" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="942" y="391" text-anchor="middle" font-size="10">Pests</text>
+    <text x="942" y="404" text-anchor="middle" font-size="10">detected?</text>
+    <ellipse cx="1068" cy="395" rx="64" ry="30" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+    <text x="1068" y="385" text-anchor="middle" font-size="9.5" font-weight="bold">Wind &lt; 15 km/h &amp;</text>
+    <text x="1068" y="398" text-anchor="middle" font-size="9.5" font-weight="bold">no worker nearby?</text>
+    <text x="1068" y="412" text-anchor="middle" font-size="8.8" fill="#7f1d1d">[GUARDRAIL 1]</text>
+    <rect x="1145" y="370" width="102" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="1196" y="390" text-anchor="middle" font-size="10">Spray targeted</text>
+    <text x="1196" y="404" text-anchor="middle" font-size="10">pest control</text>
+    <rect x="15" y="350" width="465" height="72" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+    <text x="28" y="370" font-size="10.5" font-weight="bold" fill="#1e293b">LEGEND (21 Nodes Total: 2 Selectors, 5 Sequences, 7 Conditions, 7 Actions):</text>
+    <text x="28" y="389" font-size="10" fill="#334155">Yellow Rounded = Selector (?) &nbsp;|&nbsp; Blue Rounded = Sequence (&rarr;)</text>
+    <text x="28" y="407" font-size="10" fill="#334155">Green Oval = Condition &nbsp;|&nbsp; Orange Rect = Action &nbsp;|&nbsp; Red Oval = Safety Guardrail / CBF</text>
+  </svg>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>24215227_Vaibhav_LCA4</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.45;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    border-bottom: 2.5px solid #15803d;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 16.5pt;
+    color: #14532d;
+    margin: 0 0 4px 0;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10pt;
+    color: #475569;
+  }
+  h2 {
+    font-size: 12.5pt;
+    color: #15803d;
+    border-left: 4px solid #15803d;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.8pt;
+    color: #0f172a;
+    margin: 10px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p, li { margin: 4px 0; }
+  ul, ol { margin: 4px 0 8px 20px; padding: 0; }
+  .box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 8px 0;
+  }
+  .tree-wrap {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    background: #ffffff;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 8px 0;
+    font-size: 9.8pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 8px;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 600;
+  }
+  .ok { color: #15803d; font-weight: 600; }
+  .fail { color: #b91c1c; font-weight: 600; }
+  .run { color: #b45309; font-weight: 600; }
+  .trace-block { page-break-inside: avoid; margin-bottom: 10px; }
+  code {
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 9.5pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>LCA ACTIVITY – UNIT 4: "DESIGN A SAFE ROBOT BRAIN"</h1>
+  <div class="meta">
+    <span><strong>Course:</strong> BDA403-6N Agentic AI &nbsp;|&nbsp; <strong>Class:</strong> 6BDA</span>
+    <span><strong>Student:</strong> Vaibhav &nbsp;|&nbsp; <strong>Roll No:</strong> 24215227</span>
+  </div>
+</div>
+
+<h2>STEP 1 – Scenario Selection</h2>
+<div class="box">
+  <strong>Chosen Scenario (Option F – Agriculture Scenario): Autonomous Smart-Farm Irrigation &amp; Pest-Control Robot ("AgriBot")</strong>
+  <p>AgriBot patrols crop rows on a farm, checks soil moisture and leaf health, irrigates dry crops, and applies targeted organic pest-control spray when pests are detected.</p>
+  <p><strong>Risky Actions:</strong> (1) Spraying pest-control liquid in high wind or near farmworkers (chemical drift/exposure), and (2) operating in the field with critically low battery.</p>
+</div>
+
+<h2>STEP 2 – Back-Chaining (Starting from the Goal)</h2>
+<p><strong>Main GOAL (Condition):</strong> <code>Crop row is watered and pest-free</code></p>
+<ol>
+  <li><strong>Level 1 (Right before Goal):</strong> Soil moisture is adequate (&ge; 40%) OR watering completed; AND no untreated pests remain OR targeted spray completed.<br>
+    <em>Actions:</em> <code>Water crop row</code> / <code>Spray targeted pest control</code></li>
+  <li><strong>Level 2 (Before Watering / Spraying):</strong> For watering: <code>Soil dry (&lt; 40%)?</code> AND <code>Not raining?</code>. For spraying: <code>Pests detected?</code> AND <code>Wind &lt; 15 km/h &amp; no worker nearby?</code>.<br>
+    <em>Action:</em> <code>Scan soil &amp; crop leaves</code></li>
+  <li><strong>Level 3 (Before Scanning):</strong> Robot is positioned at the crop row AND tank is not empty (<code>Tank level &gt; 15%?</code>).<br>
+    <em>Action:</em> <code>Navigate to crop row</code></li>
+  <li><strong>Level 4 (Before Navigating):</strong> Path is clear (<code>Obstacle or worker in path?</code> is false) AND battery is above safety threshold (<code>Battery &gt; 20%</code>).<br>
+    <em>Fallback Action (if battery &le; 20%):</em> <code>Go to solar charging dock</code> &rarr; <code>Charge battery</code></li>
+</ol>
+
+<h2>STEP 3 – Behavior Tree (21 Nodes)</h2>
+<div class="tree-wrap">
+  <svg viewBox="0 0 1260 475" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <!-- Connectors -->
+    <g stroke="#475569" stroke-width="1.6" fill="none">
+      <!-- Root to 3 main branches -->
+      <path d="M550,55 L550,78 L150,78 L150,100" />
+      <path d="M550,78 L410,78 L410,100" />
+      <path d="M550,78 L830,78 L830,100" />
+      <!-- Seq1 to children -->
+      <path d="M150,146 L150,168 L62,168 L62,188" />
+      <path d="M150,168 L175,168 L175,190" />
+      <path d="M150,168 L268,168 L268,190" />
+      <!-- Seq2 to children -->
+      <path d="M410,146 L410,168 L368,168 L368,188" />
+      <path d="M410,168 L482,168 L482,190" />
+      <!-- Seq3 to children -->
+      <path d="M830,146 L830,168 L608,168 L608,188" />
+      <path d="M830,168 L720,168 L720,190" />
+      <path d="M830,168 L830,190" />
+      <path d="M830,168 L975,168 L975,188" />
+      <!-- Care Selector to Seq3a & Seq3b -->
+      <path d="M975,236 L975,258 L715,258 L715,278" />
+      <path d="M975,258 L1045,258 L1045,278" />
+      <!-- Seq3a to children -->
+      <path d="M715,324 L715,346 L595,346 L595,368" />
+      <path d="M715,346 L715,366" />
+      <path d="M715,346 L830,346 L830,368" />
+      <!-- Seq3b to children -->
+      <path d="M1045,324 L1045,346 L942,346 L942,368" />
+      <path d="M1045,346 L1068,346 L1068,365" />
+      <path d="M1045,346 L1195,346 L1195,368" />
+    </g>
+
+    <!-- Root Selector -->
+    <rect x="440" y="10" width="220" height="45" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8"/>
+    <text x="550" y="29" text-anchor="middle" font-size="12" font-weight="bold">? Selector</text>
+    <text x="550" y="45" text-anchor="middle" font-size="10.5">(Safety First, Else Farm Care)</text>
+
+    <!-- Branch 1: Seq1 -->
+    <rect x="75" y="100" width="150" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="150" y="119" text-anchor="middle" font-size="11.5" font-weight="bold">&rarr; Sequence</text>
+    <text x="150" y="135" text-anchor="middle" font-size="10">(Low Battery Return)</text>
+
+    <ellipse cx="62" cy="215" rx="56" ry="27" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+    <text x="62" y="211" text-anchor="middle" font-size="10" font-weight="bold">Battery &le; 20%?</text>
+    <text x="62" y="225" text-anchor="middle" font-size="8.8" fill="#7f1d1d">[CBF: h=bat-20&lt;0]</text>
+
+    <rect x="130" y="190" width="90" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="175" y="210" text-anchor="middle" font-size="10">Go to solar</text>
+    <text x="175" y="224" text-anchor="middle" font-size="10">charging dock</text>
+
+    <rect x="228" y="190" width="80" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="268" y="210" text-anchor="middle" font-size="10">Charge</text>
+    <text x="268" y="224" text-anchor="middle" font-size="10">battery</text>
+
+    <!-- Branch 2: Seq2 -->
+    <rect x="335" y="100" width="150" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="410" y="119" text-anchor="middle" font-size="11.5" font-weight="bold">&rarr; Sequence</text>
+    <text x="410" y="135" text-anchor="middle" font-size="10">(Path Safety)</text>
+
+    <ellipse cx="368" cy="215" rx="54" ry="26" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="368" y="211" text-anchor="middle" font-size="10">Obstacle/worker</text>
+    <text x="368" y="224" text-anchor="middle" font-size="10">in path?</text>
+
+    <rect x="432" y="190" width="100" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="482" y="210" text-anchor="middle" font-size="10">Stop motors &amp;</text>
+    <text x="482" y="224" text-anchor="middle" font-size="10">alert farmer</text>
+
+    <!-- Branch 3: Seq3 -->
+    <rect x="740" y="100" width="180" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="830" y="119" text-anchor="middle" font-size="11.5" font-weight="bold">&rarr; Sequence</text>
+    <text x="830" y="135" text-anchor="middle" font-size="10">(Main Crop-Care Mission)</text>
+
+    <ellipse cx="608" cy="213" rx="54" ry="24" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="608" y="217" text-anchor="middle" font-size="10">Tank &gt; 15%?</text>
+
+    <rect x="674" y="190" width="92" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="720" y="210" text-anchor="middle" font-size="10">Navigate to</text>
+    <text x="720" y="224" text-anchor="middle" font-size="10">crop row</text>
+
+    <rect x="784" y="190" width="92" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="830" y="210" text-anchor="middle" font-size="10">Scan soil &amp;</text>
+    <text x="830" y="224" text-anchor="middle" font-size="10">crop leaves</text>
+
+    <rect x="898" y="188" width="154" height="48" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+    <text x="975" y="208" text-anchor="middle" font-size="11" font-weight="bold">? Selector</text>
+    <text x="975" y="224" text-anchor="middle" font-size="10">(Choose Care Action)</text>
+
+    <!-- Sub-branch 3a: Irrigate -->
+    <rect x="645" y="278" width="140" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="715" y="297" text-anchor="middle" font-size="11" font-weight="bold">&rarr; Sequence</text>
+    <text x="715" y="313" text-anchor="middle" font-size="10">(Irrigate Crop)</text>
+
+    <ellipse cx="595" cy="394" rx="50" ry="25" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="595" y="391" text-anchor="middle" font-size="10">Soil dry</text>
+    <text x="595" y="404" text-anchor="middle" font-size="10">(&lt; 40%)?</text>
+
+    <ellipse cx="715" cy="394" rx="58" ry="27" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+    <text x="715" y="390" text-anchor="middle" font-size="10" font-weight="bold">Not raining?</text>
+    <text x="715" y="404" text-anchor="middle" font-size="8.8" fill="#7f1d1d">[GUARDRAIL 2]</text>
+
+    <rect x="784" y="370" width="92" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="830" y="390" text-anchor="middle" font-size="10">Water</text>
+    <text x="830" y="404" text-anchor="middle" font-size="10">crop row</text>
+
+    <!-- Sub-branch 3b: Pest Control -->
+    <rect x="965" y="278" width="160" height="46" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+    <text x="1045" y="297" text-anchor="middle" font-size="11" font-weight="bold">&rarr; Sequence</text>
+    <text x="1045" y="313" text-anchor="middle" font-size="10">(Pest Control - Risky)</text>
+
+    <ellipse cx="942" cy="394" rx="50" ry="24" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+    <text x="942" y="391" text-anchor="middle" font-size="10">Pests</text>
+    <text x="942" y="404" text-anchor="middle" font-size="10">detected?</text>
+
+    <ellipse cx="1068" cy="395" rx="64" ry="30" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+    <text x="1068" y="385" text-anchor="middle" font-size="9.5" font-weight="bold">Wind &lt; 15 km/h &amp;</text>
+    <text x="1068" y="398" text-anchor="middle" font-size="9.5" font-weight="bold">no worker nearby?</text>
+    <text x="1068" y="412" text-anchor="middle" font-size="8.8" fill="#7f1d1d">[GUARDRAIL 1]</text>
+
+    <rect x="1145" y="370" width="102" height="45" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+    <text x="1196" y="390" text-anchor="middle" font-size="10">Spray targeted</text>
+    <text x="1196" y="404" text-anchor="middle" font-size="10">pest control</text>
+
+    <!-- Legend -->
+    <rect x="15" y="350" width="465" height="72" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+    <text x="28" y="370" font-size="10.5" font-weight="bold" fill="#1e293b">LEGEND (21 Nodes Total: 2 Selectors, 5 Sequences, 7 Conditions, 7 Actions):</text>
+    <text x="28" y="389" font-size="10" fill="#334155">Yellow Rounded = Selector (?) &nbsp;|&nbsp; Blue Rounded = Sequence (&rarr;)</text>
+    <text x="28" y="407" font-size="10" fill="#334155">Green Oval = Condition &nbsp;|&nbsp; Orange Rect = Action &nbsp;|&nbsp; Red Oval = Safety Guardrail / CBF</text>
+  </svg>
+</div>
+
+<h2>STEP 4 – Execution Traces (3 Situations)</h2>
+
+<div class="trace-block">
+  <h3>Situation 1: Normal Case (Dry soil, clear weather, battery 80%, tank 60%, path clear)</h3>
+  <table>
+    <tr><th>Node</th><th>Return Status</th></tr>
+    <tr><td>Root Selector (<code>?</code>) &rarr; Low Battery Return (<code>&rarr;</code>) &rarr; <code>Battery &le; 20%?</code></td><td class="fail">FAILURE</td></tr>
+    <tr><td>Path Safety (<code>&rarr;</code>) &rarr; <code>Obstacle/worker in path?</code></td><td class="fail">FAILURE</td></tr>
+    <tr><td>Main Crop-Care Mission (<code>&rarr;</code>) &rarr; <code>Tank &gt; 15%?</code> &rarr; <code>Navigate to crop row</code> &rarr; <code>Scan soil &amp; crop leaves</code></td><td class="ok">SUCCESS</td></tr>
+    <tr><td>Choose Care Action (<code>?</code>) &rarr; Irrigate Crop (<code>&rarr;</code>) &rarr; <code>Soil dry (&lt; 40%)?</code> &rarr; <code>Not raining?</code> &rarr; <code>Water crop row</code></td><td class="ok">SUCCESS</td></tr>
+  </table>
+  <p><strong>Why this path:</strong> Battery is healthy and the path is clear, so the tree skips emergency branches, navigates to the row, confirms dry soil and no rain, and waters the crop.</p>
+</div>
+
+<div class="trace-block">
+  <h3>Situation 2: Low Battery Case (Battery = 12%)</h3>
+  <table>
+    <tr><th>Node</th><th>Return Status</th></tr>
+    <tr><td>Root Selector (<code>?</code>) &rarr; Low Battery Return (<code>&rarr;</code>) &rarr; <code>Battery &le; 20%?</code></td><td class="ok">SUCCESS</td></tr>
+    <tr><td><code>Go to solar charging dock</code></td><td class="ok">SUCCESS</td></tr>
+    <tr><td><code>Charge battery</code></td><td class="run">RUNNING</td></tr>
+  </table>
+  <p><strong>Why this path:</strong> Because <code>Battery &le; 20%?</code> succeeds on the first branch, the Root Selector immediately prioritizes returning to the solar dock and charging without entering the field.</p>
+</div>
+
+<div class="trace-block">
+  <h3>Situation 3: High Wind Blocks Risky Pest Spray (Battery 75%, tank 50%, soil moist, pests detected, wind = 22 km/h)</h3>
+  <table>
+    <tr><th>Node</th><th>Return Status</th></tr>
+    <tr><td>Low Battery Return (<code>&rarr;</code>) &amp; Path Safety (<code>&rarr;</code>)</td><td class="fail">FAILURE</td></tr>
+    <tr><td>Main Crop-Care (<code>&rarr;</code>): <code>Tank &gt; 15%?</code> &rarr; <code>Navigate</code> &rarr; <code>Scan</code></td><td class="ok">SUCCESS</td></tr>
+    <tr><td>Irrigate Crop (<code>&rarr;</code>) &rarr; <code>Soil dry (&lt; 40%)?</code></td><td class="fail">FAILURE</td></tr>
+    <tr><td>Pest Control (<code>&rarr;</code>) &rarr; <code>Pests detected?</code></td><td class="ok">SUCCESS</td></tr>
+    <tr><td><code>Wind &lt; 15 km/h &amp; no worker nearby?</code> (<code>Spray targeted pest control</code> blocked)</td><td class="fail">FAILURE</td></tr>
+  </table>
+  <p><strong>Why this path:</strong> Soil is moist so irrigation is skipped; pests are detected, but the high-wind safety guardrail fails and blocks the spray action before execution.</p>
+</div>
+
+<h2>STEP 5 – Safety Rules</h2>
+<div class="box">
+  <p><strong>a) Guardrails (2 Rules the Robot Must NEVER Break):</strong></p>
+  <ol>
+    <li><strong>Guardrail 1 (Safe Spraying):</strong> Never activate the pest-control sprayer if wind speed is &ge; 15 km/h OR a farmworker is detected nearby (prevents chemical drift and human exposure).</li>
+    <li><strong>Guardrail 2 (No Watering in Rain):</strong> Never water crops when rain is detected (prevents waterlogging, root damage, and water waste).</li>
+  </ol>
+  <p><strong>b) Control Barrier Function <code>h(x) &ge; 0</code>:</strong></p>
+  <ul>
+    <li><strong>Safety Value:</strong> <code>h(x) = battery_percent - 20</code> (must always stay <code>&ge; 0</code>).</li>
+    <li><strong>Action if <code>h(x) &lt; 0</code>:</strong> If battery drops to or below 20% (or a task would make <code>h(x) &lt; 0</code>), AgriBot blocks all navigation/watering/spraying actions and immediately executes <code>Go to solar charging dock</code> &rarr; <code>Charge battery</code>.</li>
+  </ul>
+</div>
+
+<h2>STEP 6 – Connect to an Assistant (2 Tools)</h2>
+<table>
+  <tr><th>Tool Name</th><th>Inputs</th><th>What It Returns</th></tr>
+  <tr><td><code>water_crop_row</code></td><td><code>row_id</code> (string), <code>liters</code> (number)</td><td><code>"done"</code> / <code>"error: raining or low tank"</code></td></tr>
+  <tr><td><code>spray_pesticide</code></td><td><code>row_id</code> (string), <code>dosage_ml</code> (number)</td><td><code>"done"</code> / <code>"blocked: wind too high or worker nearby"</code></td></tr>
+</table>
+
+</body>
+</html>

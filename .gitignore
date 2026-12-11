@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Caches
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment & Secrets (NEVER commit API keys!)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Deployment & OS
+.vercel/
+.DS_Store
+Thumbs.db
